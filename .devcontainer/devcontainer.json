@@ -1,0 +1,52 @@
+{
+  "name": "ghtun",
+  "build": {
+    "dockerfile": "./Dockerfile",
+    "context": "."
+  },
+  "features": {
+    "ghcr.io/devcontainers/features/common-utils:2": {
+      "installZsh": false
+    },
+    "ghcr.io/devcontainers/features/github-cli:1": {
+      "version": "latest"
+    }
+  },
+  "postAttachCommand": "bash /workspaces/newwayray/.devcontainer/start.sh",
+  "portsAttributes": {
+    "443": {
+      "label": "VLESS-xHTTP-PacketUp",
+      "protocol": "http",
+      "onAutoForward": "silent"
+    },
+    "8080": {
+      "label": "VLESS-xHTTP-StreamUp",
+      "protocol": "http",
+      "onAutoForward": "silent"
+    },
+    "8880": {
+      "label": "VLESS-WebSocket",
+      "protocol": "http",
+      "onAutoForward": "silent"
+    },
+    "9090": {
+      "label": "VMess-WebSocket",
+      "protocol": "http",
+      "onAutoForward": "silent"
+    },
+    "9443": {
+      "label": "VLESS-gRPC",
+      "protocol": "http",
+      "onAutoForward": "silent"
+    },
+    "7777": {
+      "label": "Trojan-WebSocket",
+      "protocol": "http",
+      "onAutoForward": "silent"
+    }
+  },
+  "forwardPorts": [443, 8080, 8880, 9090, 9443, 7777],
+  "hostRequirements": {
+    "cpus": 2
+  }
+}
